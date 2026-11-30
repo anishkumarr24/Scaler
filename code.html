@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BhashaSathi | Your Everyday Civic Assistant</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+ --green:#176b61;
+ --dark:#153f39;
+ --cream:#f8f8f1;
+ --muted:#75847d;
+ --white:#fff;
+ --border:#e9eee8;
+}
+
+* {
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
+body {
+ font-family:'DM Sans',sans-serif;
+ background:var(--cream);
+ color:#253b35;
+}
+
+button,select {
+ font:inherit;
+}
+
+button {
+ cursor:pointer;
+}
+
+.app {
+ max-width:1250px;
+ margin:auto;
+ padding:0 25px;
+}
+
+/* NAVIGATION */
+
+nav {
+ height:85px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid var(--border);
+}
+
+.brand {
+ display:flex;
+ align-items:center;
+ gap:11px;
+}
+
+.brand-icon {
+ background:var(--green);
+ color:white;
+ width:43px;
+ height:43px;
+ display:grid;
+ place-items:center;
+ border-radius:14px;
+ font-size:22px;
+}
+
+.brand h2 {
+ font-family:'Plus Jakarta Sans',sans-serif;
+ font-size:21px;
+ color:var(--dark);
+}
+
+.brand small {
+ display:block;
+ font-size:11px;
+ color:var(--muted);
+}
+
+.nav-right {
+ display:flex;
+ align-items:center;
+ gap:15px;
+}
+
+select {
+ background:white;
+ border:1px solid var(--border);
+ padding:11px 14px;
+ border-radius:12px;
+ outline:none;
+}
+
+.avatar {
+ width:40px;
+ height:40px;
+ border-radius:50%;
+ background:#dcece2;
+ display:grid;
+ place-items:center;
+ color:var(--green);
+ font-weight:bold;
+}
+
+/* GREETING */
+
+.welcome {
+ display:flex;
+ justify-content:space-between;
+ align-items:end;
+ margin:38px 0 25px;
+}
+
+.welcome h1 {
+ font-family:'Plus Jakarta Sans',sans-serif;
+ font-size:32px;
+ letter-spacing:-1px;
+}
+
+.welcome p {
+ color:var(--muted);
+ margin-top:7px;
+ font-size:14px;
+}
+
+.date {
+ color:var(--muted);
+ font-size:13px;
+}
+
+/* HERO */
+
+.hero {
+ background:linear-gradient(115deg,#174f46,#237c6c);
+ border-radius:25px;
+ padding:32px 38px;
+ display:grid;
+ grid-template-columns:1.3fr 0.7fr;
+ align-items:center;
+ color:white;
+ overflow:hidden;
+ position:relative;
+}
+
+.hero h2 {
+ font-family:'Plus Jakarta Sans',sans-serif;
+ font-size:30px;
+ line-height:1.3;
+ max-width:430px;
+}
+
+.hero p {
+ color:#d3e9df;
+ margin-top:12px;
+ line-height:1.7;
+ font-size:14px;
+ max-width:420px;
+}
+
+.hero-label {
+ color:#bce4d2;
+ font-size:12px;
+ letter-spacing:1px;
+ margin-bottom:13px;
+ text-transform:uppercase;
+}
+
+.voice-area {
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+}
+
+.voice-button {
+ width:112px;
+ height:112px;
+ border-radius:50%;
+ border:8px solid rgba(255,255,255,.17);
+ background:#fff;
+ color:var(--green);
+ font-size:39px;
+ box-shadow:0 0 0 14px rgba(255,255,255,.08);
+ transition:.3s;
+}
+
+.voice-button:hover {
+ transform:scale(1.07);
+}
+
+.voice-button.active {
+ background:#ffdfb8;
+ animation:pulse 1s infinite;
+}
+
+@keyframes pulse {
+ 50% {box-shadow:0 0 0 23px rgba(255,255,255,.04);}
+}
+
+.voice-area p {
+ margin-top:18px;
+ color:#e0f1e9;
+ font-size:13px;
+}
+
+/* CONTENT */
+
+.section-title {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin:35px 0 17px;
+}
+
+.section-title h2 {
+ font-size:19px;
+ font-family:'Plus Jakarta Sans',sans-serif;
+}
+
+.section-title span {
+ color:var(--green);
+ font-size:12px;
+}
+
+/* SERVICE CARDS */
+
+.services {
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:15px;
+}
+
+.service {
+ background:white;
+ border:1px solid var(--border);
+ border-radius:19px;
+ padding:21px;
+ cursor:pointer;
+ transition:.25s;
+}
+
+.service:hover {
+ transform:translateY(-5px);
+ box-shadow:0 12px 25px #153f3910;
+ border-color:#a5cfc0;
+}
+
+.service-icon {
+ width:48px;
+ height:48px;
+ display:grid;
+ place-items:center;
+ border-radius:15px;
+ font-size:23px;
+ margin-bottom:18px;
+}
+
+.service h3 {
+ font-size:15px;
+ margin-bottom:7px;
+}
+
+.service p {
+ font-size:12px;
+ color:var(--muted);
+ line-height:1.5;
+}
+
+.c1 {background:#e8f3eb;color:#287b55}
+.c2 {background:#fff1e2;color:#ad7031}
+.c3 {background:#e9f0fa;color:#5278a8}
+.c4 {background:#f4eafa;color:#9766a5}
+
+/* LOWER SECTION */
+
+.lower {
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:18px;
+ margin:27px 0;
+}
+
+.panel {
+ background:white;
+ border:1px solid var(--border);
+ border-radius:19px;
+ padding:24px;
+}
+
+.panel h3 {
+ font-size:16px;
+ margin-bottom:8px;
+}
+
+.panel-description {
+ color:var(--muted);
+ font-size:12px;
+ margin-bottom:18px;
+ line-height:1.6;
+}
+
+.application {
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ background:#f6f8f3;
+ padding:15px;
+ border-radius:13px;
+}
+
+.application small {
+ display:block;
+ color:var(--muted);
+ margin-top:5px;
+ font-size:11px;
+}
+
+.tag {
+ color:#287b55;
+ background:#e3f3e9;
+ padding:7px 10px;
+ border-radius:20px;
+ font-size:10px;
+ font-weight:bold;
+}
+
+.tip {
+ background:#f3f7ee;
+ border-radius:13px;
+ padding:16px;
+ font-size:13px;
+ line-height:1.7;
+ color:#557065;
+}
+
+/* CHAT RESPONSE */
+
+.chat-box {
+ display:none;
+ background:white;
+ border:1px solid var(--border);
+ border-radius:19px;
+ padding:24px;
+ margin-top:20px;
+}
+
+.chat-box h3 {
+ color:var(--green);
+ margin-bottom:10px;
+}
+
+.chat-box p {
+ line-height:1.7;
+ font-size:14px;
+ color:#52665e;
+}
+
+.chat-actions {
+ display:flex;
+ flex-wrap:wrap;
+ gap:10px;
+ margin-top:16px;
+}
+
+.action {
+ padding:10px 15px;
+ background:var(--green);
+ border:0;
+ border-radius:10px;
+ color:white;
+ font-size:12px;
+}
+
+.secondary {
+ background:#edf3ee;
+ color:var(--green);
+}
+
+.transcript {
+ margin-top:17px;
+ color:var(--muted);
+ font-size:12px;
+}
+
+/* FOOTER */
+
+footer {
+ text-align:center;
+ color:var(--muted);
+ font-size:11px;
+ padding:28px 0 100px;
+}
+
+.mobile-nav {
+ display:none;
+}
+
+@media(max-width:800px) {
+ .services {
+  grid-template-columns:repeat(2,1fr);
+ }
+ .hero {
+  grid-template-columns:1fr;
+  gap:30px;
+  padding:28px;
+ }
+ .hero h2 {
+  font-size:25px;
+ }
+ .voice-area {
+  padding:10px;
+ }
+}
+
+@media(max-width:550px) {
+ .app {
+  padding:0 17px;
+ }
+ nav {
+  height:72px;
+ }
+ .brand h2 {
+  font-size:17px;
+ }
+ .brand small {
+  font-size:9px;
+ }
+ .avatar {
+  display:none;
+ }
+ .welcome {
+  margin:27px 0 20px;
+ }
+ .welcome h1 {
+  font-size:25px;
+ }
+ .date {
+  display:none;
+ }
+ .hero {
+  border-radius:20px;
+  padding:24px 21px;
+ }
+ .hero h2 {
+  font-size:24px;
+ }
+ .voice-button {
+  width:95px;
+  height:95px;
+ }
+ .services {
+  gap:10px;
+ }
+ .service {
+  padding:16px;
+ }
+ .service h3 {
+  font-size:13px;
+ }
+ .service p {
+  font-size:11px;
+ }
+ .lower {
+  grid-template-columns:1fr;
+ }
+ .mobile-nav {
+  display:flex;
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  background:white;
+  border-top:1px solid var(--border);
+  padding:12px 10px;
+  justify-content:space-around;
+  z-index:10;
+ }
+ .mobile-nav button {
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  font-size:10px;
+ }
+ .mobile-nav button span {
+  display:block;
+  font-size:20px;
+  margin-bottom:4px;
+ }
+ footer {
+  padding-bottom:95px;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<nav>
+ <div class="brand">
+  <div class="brand-icon">✦</div>
+  <div>
+   <h2>BhashaSathi</h2>
+   <small>Your everyday civic assistant</small>
+  </div>
+ </div>
+
+ <div class="nav-right">
+  <select id="language" onchange="setLanguage()">
+   <option value="en-IN">English</option>
+   <option value="hi-IN">हिन्दी</option>
+   <option value="bn-IN">বাংলা</option>
+  </select>
+  <div class="avatar">A</div>
+ </div>
+</nav>
+
+<section class="welcome">
+ <div>
+  <h1 id="greeting">Namaste! 👋</h1>
+  <p>Government services, made easier for everyday life.</p>
+ </div>
+ <div class="date" id="today"></div>
+</section>
+
+<section class="hero">
+ <div>
+  <div class="hero-label">Your voice. Your choice.</div>
+  <h2>What do you need help with today?</h2>
+  <p>
+   No confusing forms. No complicated language.
+   Just speak naturally and let BhashaSathi guide you.
+  </p>
+ </div>
+
+ <div class="voice-area">
+  <button class="voice-button" id="mic" onclick="listen()">🎙</button>
+  <p id="micText">Tap to start speaking</p>
+ </div>
+</section>
+
+<div class="transcript" id="heard"></div>
+
+<div class="chat-box" id="chat">
+ <h3>💬 BhashaSathi says</h3>
+ <p id="answer"></p>
+ <div class="chat-actions">
+  <button class="action" onclick="repeatAnswer()">🔊 Listen again</button>
+  <button class="action secondary" onclick="hideChat()">Close</button>
+ </div>
+</div>
+
+<div class="section-title">
+ <h2>Explore services</h2>
+ <span>Choose what you need →</span>
+</div>
+
+<section class="services">
+
+ <div class="service" onclick="ask('income')">
+  <div class="service-icon c1">📄</div>
+  <h3>Certificates</h3>
+  <p>Income, caste, residence and other certificates.</p>
+ </div>
+
+ <div class="service" onclick="ask('schemes')">
+  <div class="service-icon c2">🏛️</div>
+  <h3>Government schemes</h3>
+  <p>Explore benefits and eligibility information.</p>
+ </div>
+
+ <div class="service" onclick="ask('documents')">
+  <div class="service-icon c3">📋</div>
+  <h3>Documents</h3>
+  <p>Know what documents you may need.</p>
+ </div>
+
+ <div class="service" onclick="ask('help')">
+  <div class="service-icon c4">🤝</div>
+  <h3>Everyday help</h3>
+  <p>Get simple guidance for public services.</p>
+ </div>
+
+</section>
+
+<div class="section-title">
+ <h2>Your activity</h2>
+ <span>Demo mode</span>
+</div>
+
+<section class="lower">
+
+ <div class="panel">
+  <h3>📌 Continue where you left off</h3>
+  <p class="panel-description">
+   Your saved progress is available on this device.
+  </p>
+
+  <div class="application">
+   <div>
+    <strong>Income Certificate</strong>
+    <small id="savedProgress">Not started yet</small>
+   </div>
+   <span class="tag">DEMO</span>
+  </div>
+ </div>
+
+ <div class="panel">
+  <h3>💡 Today's helpful tip</h3>
+  <p class="panel-description">
+   A little guidance can make a big difference.
+  </p>
+  <div class="tip">
+   Keep your identity proof, address proof and
+   income-related documents ready before starting
+   a certificate application. Exact requirements
+   vary by issuing authority.
+  </div>
+ </div>
+
+</section>
+
+<section class="panel">
+ <h3>🛡️ Your information stays in your control</h3>
+ <p class="panel-description" style="margin:10px 0 0">
+  BhashaSathi is a demonstration assistant. Never share
+  passwords, OTPs or banking details. Always verify
+  information on official government websites.
+ </p>
+</section>
+
+<footer>
+ BhashaSathi © 2026 · Built with care for every citizen.
+ <br><br>
+ This is a prototype and does not submit government applications.
+</footer>
+
+</div>
+
+<div class="mobile-nav">
+ <button onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <span>⌂</span>Home
+ </button>
+ <button onclick="listen()">
+  <span>🎙</span>Speak
+ </button>
+ <button onclick="document.querySelector('.lower').scrollIntoView({behavior:'smooth'})">
+  <span>📌</span>Activity
+ </button>
+ <button onclick="document.getElementById('language').focus()">
+  <span>🌐</span>Language
+ </button>
+</div>
+
+<script>
+
+let lang = "en-IN";
+let lastAnswer = "";
+let recognition;
+let listening = false;
+
+const SpeechRecognition =
+ window.SpeechRecognition || window.webkitSpeechRecognition;
+
+if(SpeechRecognition) {
+ recognition = new SpeechRecognition();
+ recognition.continuous = false;
+ recognition.interimResults = false;
+}
+
+document.getElementById("today").innerText =
+ new Date().toLocaleDateString("en-IN", {
+  weekday:"long",day:"numeric",month:"long"
+ });
+
+function setLanguage() {
+ lang = document.getElementById("language").value;
+
+ const greetings = {
+  "en-IN":"Namaste! 👋",
+  "hi-IN":"नमस्ते! 👋",
+  "bn-IN":"নমস্কার! 👋"
+ };
+
+ document.getElementById("greeting").innerText =
+  greetings[lang];
+
+ speak(greetings[lang]);
+}
+
+function listen() {
+
+ if(!recognition) {
+  answer("Speech recognition is not supported. Please use Google Chrome.");
+  return;
+ }
+
+ if(listening) {
+  recognition.stop();
+  return;
+ }
+
+ recognition.lang = lang;
+ recognition.start();
+}
+
+if(recognition) {
+
+ recognition.onstart = () => {
+  listening = true;
+  document.getElementById("mic").classList.add("active");
+  document.getElementById("micText").innerText = "Listening... Speak now";
+ };
+
+ recognition.onresult = event => {
+  let text = event.results[0][0].transcript;
+  document.getElementById("heard").innerText = "You said: " + text;
+  process(text.toLowerCase());
+ };
+
+ recognition.onerror = event => {
+  document.getElementById("micText").innerText =
+   "Could not hear you. Please try again.";
+ };
+
+ recognition.onend = () => {
+  listening = false;
+  document.getElementById("mic").classList.remove("active");
+  document.getElementById("micText").innerText =
+   "Tap to start speaking";
+ };
+}
+
+const answers = {
+ "income": {
+  "en-IN":"To apply for an income certificate, you may need identity proof, address proof, income details and a photograph. Requirements depend on your state and issuing authority. I can guide you through the steps. Please verify the current document list on the official government portal.",
+  "hi-IN":"आय प्रमाण पत्र के लिए पहचान प्रमाण, पता प्रमाण, आय की जानकारी और फोटो की आवश्यकता हो सकती है। आवश्यकताएं आपके राज्य और संबंधित कार्यालय पर निर्भर करती हैं। कृपया आधिकारिक सरकारी पोर्टल पर सही जानकारी जांचें।",
+  "bn-IN":"ইনকাম সার্টিফিকেটের জন্য পরিচয়পত্র, ঠিকানার প্রমাণ, আয়ের তথ্য এবং ছবি প্রয়োজন হতে পারে। আপনার রাজ্য ও সংশ্লিষ্ট কর্তৃপক্ষ অনুযায়ী নিয়ম আলাদা হতে পারে। সরকারি পোর্টালে তথ্য যাচাই করুন।"
+ },
+ "documents": {
+  "en-IN":"A general checklist includes identity proof, address proof, income proof, passport-size photograph and supporting documents. Exact requirements may differ. Always check the relevant authority's instructions.",
+  "hi-IN":"सामान्य दस्तावेज़ सूची में पहचान प्रमाण, पता प्रमाण, आय प्रमाण, पासपोर्ट आकार की फोटो और अन्य सहायक दस्तावेज़ शामिल हो सकते हैं। सही सूची संबंधित कार्यालय से जांचें।",
+  "bn-IN":"সাধারণ নথির তালিকায় পরিচয়পত্র, ঠিকানার প্রমাণ, আয়ের প্রমাণ, পাসপোর্ট সাইজের ছবি এবং অন্যান্য সহায়ক নথি থাকতে পারে। সঠিক তালিকা সংশ্লিষ্ট অফিসে যাচাই করুন।"
+ },
+ "schemes": {
+  "en-IN":"I can help you understand government schemes, eligibility and application steps. Please tell me which benefit or scheme you want to know about.",
+  "hi-IN":"मैं सरकारी योजनाओं, पात्रता और आवेदन प्रक्रिया को समझने में मदद कर सकता हूँ। आप किस योजना के बारे में जानना चाहते हैं?",
+  "bn-IN":"আমি সরকারি প্রকল্প, যোগ্যতা এবং আবেদন প্রক্রিয়া বুঝতে সাহায্য করতে পারি। আপনি কোন প্রকল্প সম্পর্কে জানতে চান?"
+ },
+ "help": {
+  "en-IN":"I am here to help. You can ask about certificates, documents, government schemes and application guidance. What would you like to do?",
+  "hi-IN":"मैं आपकी मदद के लिए यहाँ हूँ। आप प्रमाण पत्र, दस्तावेज़, सरकारी योजनाओं और आवेदन प्रक्रिया के बारे में पूछ सकते हैं।",
+  "bn-IN":"আমি সাহায্য করতে প্রস্তুত। সার্টিফিকেট, নথি, সরকারি প্রকল্প এবং আবেদন প্রক্রিয়া সম্পর্কে জিজ্ঞাসা করতে পারেন।"
+ }
+};
+
+function process(text) {
+
+ if(/income|certificate|आय|প্রমাণ|ইনকাম|সার্টিফিকেট/.test(text)) {
+  ask("income");
+ }
+ else if(/document|checklist|कागज|दस्तावेज|নথি|দলিল/.test(text)) {
+  ask("documents");
+ }
+ else if(/scheme|योजना|স্কিম|প্রকল্প/.test(text)) {
+  ask("schemes");
+ }
+ else {
+  ask("help");
+ }
+}
+
+function ask(type) {
+
+ let message = answers[type][lang] || answers[type]["en-IN"];
+
+ answer(message);
+
+ if(type === "income") {
+  localStorage.setItem("bhasasathiProgress","Income certificate guidance opened");
+  document.getElementById("savedProgress").innerText =
+   "Guidance opened · Saved locally";
+ }
+}
+
+function answer(message) {
+
+ lastAnswer = message;
+
+ document.getElementById("answer").innerText = message;
+ document.getElementById("chat").style.display = "block";
+
+ document.getElementById("chat").scrollIntoView({
+  behavior:"smooth",
+  block:"nearest"
+ });
+
+ speak(message);
+}
+
+function speak(message) {
+
+ if(!("speechSynthesis" in window)) return;
+
+ window.speechSynthesis.cancel();
+
+ let utterance = new SpeechSynthesisUtterance(message);
+ utterance.lang = lang;
+ utterance.rate = 0.9;
+
+ window.speechSynthesis.speak(utterance);
+}
+
+function repeatAnswer() {
+ if(lastAnswer) speak(lastAnswer);
+}
+
+function hideChat() {
+ document.getElementById("chat").style.display = "none";
+}
+
+window.onload = () => {
+ const saved = localStorage.getItem("bhasasathiProgress");
+ if(saved) {
+  document.getElementById("savedProgress").innerText = saved;
+ }
+};
+
+</script>
+
+</body>
+</html>
